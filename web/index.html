@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerScope</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2542b'/%3E%3Cpath d='M9 9h6v6H9zM17 9h6v6h-6zM9 17h6v6H9z' fill='%2317110e'/%3E%3Cpath d='M17 17h6v6h-6z' fill='%23fff0e2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>const t = localStorage.getItem("ps2-theme"); if (t) document.documentElement.dataset.theme = t;</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="#overview"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h12v12H3zM17 3h12v12H17zM3 17h12v12H3z"/><path class="hot" d="M17 17h12v12H17z"/></svg>PowerScope</a>
+  <nav aria-label="Pages"><a href="#overview">Overview</a><a href="#live">Live</a><a href="#test">Test</a><a href="#results">Results</a><a href="#mac">This Mac</a><a href="#code">Code</a><a href="#check">Hardware check</a></nav>
+  <button id="theme" class="plain" type="button"></button>
+</header>
+
+<main id="main">
+<section class="page" id="overview">
+  <div class="band hero"><div class="intro"><h1 id="macName">Reading your Mac</h1><p id="macLine" class="lead">This takes a few seconds the first time.</p>
+      <div class="acts"><a class="btn dark" href="#test">Test this Mac</a><a class="btn line" id="lastLink" href="#results" hidden>See the last result</a></div>
+      <p class="fine">Every square is a real core, lit by how hard it is working right now. The layout is a diagram, not the chip's true floor plan.</p></div>
+    <div id="chipHome" aria-label="Live diagram of the chip"></div></div>
+  <div class="strip" id="strip"></div>
+  <div id="homeScore"></div>
+  <section class="wrap"><h2>What is inside</h2><div class="facts" id="summary"></div></section>
+  <section class="wrap"><div class="head"><h2 id="healthTitle">Health</h2><p>From macOS itself. No test needed.</p></div><div id="health"></div></section>
+</section>
+
+<section class="page" id="live" hidden>
+  <div class="band"><h1>Live</h1><p class="lead">The last three minutes, updated every second.</p></div>
+  <section class="wrap"><div class="figures three" id="traces"></div></section>
+  <section class="wrap"><h2>Busiest apps</h2><table id="apps"></table></section>
+</section>
+
+<section class="page" id="test" hidden>
+  <div class="band"><h1>Test this Mac</h1><p class="lead">Plug in the charger, close heavy apps and keep this tab in front.</p></div>
+  <section class="wrap"><div class="plans" id="plans"></div></section>
+  <section class="wrap"><div class="head"><h2>Or build your own</h2><p id="estimate"></p></div>
+    <form id="custom"><div class="picks" id="picks"></div><div class="dials" id="dials"></div><button class="btn hot">Start custom test</button></form></section>
+</section>
+
+<section class="page" id="results" hidden><div id="report"></div>
+  <section class="wrap" id="pastBox"><h2>All results</h2><div class="plot" id="trend"></div><div id="past"></div></section>
+</section>
+
+<section class="page" id="mac" hidden>
+  <div class="band"><h1>This Mac</h1><p class="lead">Everything macOS will say about itself.</p>
+    <div class="tools"><input id="find" type="search" placeholder="Search, for example cache" aria-label="Search the details"><label class="switch"><input type="checkbox" id="private"> Show private details</label>
+      <button class="btn line" id="copy">Copy as text</button><button class="btn line" id="reread">Read again</button></div></div>
+  <div id="details"></div>
+</section>
+
+<section class="page" id="code" hidden>
+  <div class="band"><h1>Code race</h1><p class="lead">Run programs on this Mac and see which finishes first.</p>
+    <div class="tools"><button class="btn dark" id="raceAll">Run all</button><button class="btn line" id="raceStop" hidden>Stop</button><button class="btn line" id="addOne">New program</button><button class="btn line" id="addHeavy">Add heavy C++ set</button><button class="btn line" id="resetCode">Reset list</button>
+      <label>Runs each <select id="repeat"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label>
+      <label>Time limit <select id="limit"><option value="20">20 s</option><option value="60">1 min</option><option value="300">5 min</option><option value="600">10 min</option></select></label></div></div>
+  <section class="wrap race"><div id="lanes"></div><div id="editor"></div></section>
+</section>
+
+<section class="page" id="check" hidden>
+  <div class="band"><h1>Hardware check</h1><p class="lead" id="checkLine">Try each part, then say if it works. Sound and video never leave this page.</p></div>
+  <section class="wrap checks">
+    <article data-part="Screen"><h2>Screen</h2><p>Six plain colours fill the display. Look for dots that stay the wrong colour.</p><button class="btn" id="screenGo">Start</button></article>
+    <article data-part="Speakers"><h2>Speakers</h2><p>Left and right should be clearly apart. The sweep should have no buzz.</p><div class="acts"><button class="btn" data-tone="-1">Left</button><button class="btn" data-tone="1">Right</button><button class="btn" data-tone="0">Sweep</button></div></article>
+    <article data-part="Microphone"><h2>Microphone</h2><p id="micNote">Speak, and the wave should move.</p><canvas id="wave" height="56"></canvas><button class="btn" id="micGo">Start</button></article>
+    <article data-part="Camera"><h2>Camera</h2><p id="camNote">Check for blur, spots or odd colours.</p><video id="video" autoplay playsinline muted hidden></video><button class="btn" id="camGo">Start</button></article>
+    <article data-part="Keyboard" class="wide"><h2>Keyboard</h2><p id="keyNote">Click the keys below, then press every key once.</p><div id="keys" tabindex="0" aria-label="Keyboard test area"></div></article>
+    <article data-part="Trackpad" class="wide"><h2>Trackpad</h2><p>Draw, click, right-click, double-click and scroll inside the box.</p><div id="pad"><canvas></canvas></div><div class="did" id="did"></div></article>
+  </section>
+</section>
+</main>
+
+<footer><p>PowerScope runs only on this Mac. Nothing is uploaded, except test data during the optional internet test.</p><p>Built by <a href="https://x.com/h20178088" target="_blank" rel="noopener noreferrer">Harsha</a></p></footer>
+
+<div id="running" role="dialog" aria-modal="true" aria-label="Test in progress" hidden>
+  <div class="now"><div class="pct"><b id="runPct">0</b><span>%</span></div><div><h2 id="runWhat" aria-live="polite"></h2><p id="runMeta"></p></div><button class="btn dark" id="stop">Stop</button></div>
+  <div class="progress"><i id="runBar"></i></div>
+  <div class="stage"><div id="chipRun"></div><div><ol id="runSteps"></ol><dl id="runLog"></dl></div></div>
+</div>
+<dialog id="ask"><form method="dialog"><h2 id="askTitle"></h2><ul id="askList"></ul><div class="acts"><button class="btn hot" value="yes" id="askYes">Start</button><button class="btn" value="no">Cancel</button></div></form></dialog>
+<div id="paint" hidden><span></span></div>
+<div id="toast" role="status" hidden></div>
+<script src="view.js"></script><script src="gpu.js"></script><script src="app.js"></script><script src="code.js"></script><script src="checks.js"></script>
+</body>
+</html>
